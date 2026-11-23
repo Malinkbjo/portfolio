@@ -856,7 +856,8 @@ function buildAlternatingProjectStories() {
         ], processItems[1], "process-image-right"],
         [[narrativeImages.find(image => image.getAttribute("src") === "pictures/tanumWireframesCombined.png")], processItems[2], "process-image-left"],
         [[narrativeImages.find(image => image.getAttribute("src") === "pictures/tidligPrototypeTanum.webp")], processItems[3], "process-image-right"],
-        [[narrativeImages.find(image => image.getAttribute("src") === "pictures/tanumInteractivePrototype.png")], processItems[4], "process-image-left"]
+        [[narrativeImages.find(image => image.getAttribute("src") === "pictures/tanumInteractivePrototypes.png")], processItems[4], "process-image-left"],
+        [[narrativeImages.find(image => image.getAttribute("src") === "pictures/tanumComponents2.png")], processItems[5], "process-image-right"]
       ];
 
       inlinePlacements.forEach(([images, item, positionClass], placementIndex) => {
