@@ -32,6 +32,50 @@ body {
   overflow-x: clip;
 }
 
+/* Separate page views reuse the established portfolio layout and palette. */
+body.about-page .page-bg,
+body.project-page .page-bg {
+  background: #ece4dd;
+  opacity: 1;
+}
+
+body.about-page .hero,
+body.about-page .projects,
+body.about-page .thank-you {
+  display: none;
+}
+
+body.about-page .about {
+  display: block;
+  min-height: 100svh;
+  padding-top: calc(var(--header-h) + 54px);
+}
+
+body.project-page .hero,
+body.project-page .about,
+body.project-page .featured-project-scroll,
+body.project-page .projects-head,
+body.project-page .other-work-head {
+  display: none;
+}
+
+body.project-page .projects-solid-background {
+  padding-top: var(--header-h);
+}
+
+body.project-page .project.route-hidden {
+  display: none;
+}
+
+body.project-page .project-toggle {
+  display: none;
+}
+
+body.project-page .project.open .project-details {
+  max-height: none;
+  border-top: 0;
+}
+
 a {
   color: inherit;
 }
@@ -885,14 +929,14 @@ main,
   height: 8px;
   border-right: 1.5px solid currentColor;
   border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
+  transform: rotate(-45deg);
   transition: transform 0.3s ease;
-  margin-top: -4px;
+  margin-top: 0;
 }
 
 .project.open .project-toggle-icon {
-  transform: rotate(225deg);
-  margin-top: 4px;
+  transform: rotate(-45deg);
+  margin-top: 0;
 }
 
 /* =========================================================
@@ -2982,9 +3026,9 @@ body.is-closing-project .footer {
 
 .project-external-link span:last-child {
   position: relative;
-  width: 15px;
-  height: 15px;
-  overflow: hidden;
+  width: 8px;
+  height: 8px;
+  overflow: visible;
   font-size: 0;
   transition: transform .25s ease;
 }
@@ -2997,27 +3041,21 @@ body.is-closing-project .footer {
 }
 
 .project-external-link span:last-child::before {
-  left: 1px;
-  bottom: 6px;
-  width: 13px;
-  height: 1.5px;
-  background: currentColor;
-  transform: rotate(-45deg);
-  transform-origin: center;
+  content: none;
 }
 
 .project-external-link span:last-child::after {
-  top: 1px;
-  right: 1px;
-  width: 7px;
-  height: 7px;
-  border-top: 1.5px solid currentColor;
+  inset: 0;
+  width: 8px;
+  height: 8px;
   border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
 }
 
 .project-external-link:hover span:last-child,
 .project-external-link:focus-visible span:last-child {
-  transform: translate(3px, -3px);
+  transform: translateX(3px);
 }
 
 .project-close-wrap {
@@ -3051,6 +3089,127 @@ body.is-closing-project .footer {
 .project-close-button:hover span:last-child,
 .project-close-button:focus-visible span:last-child {
   transform: translateY(-3px);
+}
+
+/* Standalone about and project pages */
+body.about-page .about-close {
+  display: none;
+}
+
+body.project-page .page-bg {
+  background: #f8f8f8;
+}
+
+body.project-page .projects-solid-background {
+  background: #ece4dd;
+}
+
+body.project-page .projects-stage {
+  width: auto;
+  margin-inline: clamp(24px, 4vw, 72px);
+}
+
+body.project-page .project-list {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+body.project-page .project {
+  border-top: 0;
+}
+
+body.project-page .project-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(34px, 4vw, 58px);
+  color: #5f554f;
+  font-size: clamp(.95rem, 1.1vw, 1.15rem);
+  text-decoration: none;
+}
+
+body.project-page .project-back-link:hover,
+body.project-page .project-back-link:focus-visible {
+  color: var(--ink);
+}
+
+body.project-page .project-back-link + .project-preview {
+  padding-top: clamp(28px, 3vw, 44px);
+}
+
+body.project-page .project-summary-text {
+  align-self: stretch;
+  height: auto;
+}
+
+body.project-page .project-summary-text .project-external-link-wrap {
+  justify-content: flex-start;
+  margin-top: auto;
+  padding: 24px 0 0;
+}
+
+body.project-page .project.no-external-link .project-summary-text > p {
+  margin-top: 38px;
+}
+
+body.project-page #project-liftoff .project-summary-text > p {
+  margin-top: 38px;
+}
+
+body.project-page .project-summary-text .project-external-link {
+  gap: 12px;
+  padding-bottom: 5px;
+  font-size: clamp(.9rem, 1vw, 1.02rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.project-page .project-details {
+  background: #f8f8f8;
+  box-shadow: 0 0 0 100vmax #f8f8f8;
+  clip-path: inset(0 -100vmax);
+}
+
+body.project-page .thank-you {
+  display: none;
+}
+
+body.project-page .footer {
+  background: #f8f8f8;
+}
+
+body.project-page .project-close-wrap {
+  background: #f8f8f8;
+  border-top: 0;
+}
+
+body.project-page .project-facts {
+  border-top: 0;
+}
+
+body.project-page .project-external-link-bottom {
+  justify-content: center;
+  margin-top: 0;
+  padding: 30px 0 42px;
+}
+
+body.project-page :is(
+  #project-avora,
+  #project-tanum,
+  #project-edutopia,
+  #project-liftoff,
+  #project-participatory,
+  #project-sustained
+) .detail-story-row.single-column-row .detail-story-copy:has(.process-list) {
+  width: 100%;
+  max-width: none;
+}
+
+body.project-page .project-close-button:hover span:last-child,
+body.project-page .project-close-button:focus-visible span:last-child {
+  transform: translateX(3px);
 }
 
 /* Full-screen project image viewer */

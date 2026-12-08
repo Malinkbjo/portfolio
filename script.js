@@ -1,5 +1,9 @@
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
+const pageParams = new URLSearchParams(window.location.search);
+const requestedProjectSlug = pageParams.get("project");
+const isAboutPage = pageParams.get("view") === "about";
+
 /* =========================================================
    GLOBAL ELEMENTS
    ========================================================= */
@@ -10,7 +14,7 @@ const navToggle = document.querySelector(".nav-toggle");
 
 const about = document.querySelector(".about");
 const aboutCopy = document.querySelector(".about-rise-copy");
-const aboutLink = document.querySelector('.nav a[href="#about"]');
+const aboutLink = document.querySelector('.nav a[href*="view=about"]');
 const aboutClose = document.querySelector(".about-close");
 
 const thankSection = document.querySelector(".thank-you");
@@ -72,19 +76,52 @@ function setAboutOpen(open, scroll = false) {
   }
 }
 
-aboutLink?.addEventListener("click", event => {
-  event.preventDefault();
-  setAboutOpen(true, true);
-});
-
 aboutClose?.addEventListener("click", () => {
-  setAboutOpen(false);
-  document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" });
+  window.location.href = "index.html#projects";
 });
 
-document.querySelectorAll('.nav a[href="#projects"], .nav a[href="#contact"]').forEach(link => {
+document.querySelectorAll('.nav a[href*="#projects"], .nav a[href*="#contact"]').forEach(link => {
   link.addEventListener("click", () => setAboutOpen(false));
 });
+
+const requestedProject = requestedProjectSlug
+  ? document.getElementById(`project-${requestedProjectSlug}`)
+  : null;
+
+if (isAboutPage) {
+  document.body.classList.add("about-page");
+  setAboutOpen(true);
+  document.title = "Om meg — Malin Bjørnstadjordet";
+}
+
+if (requestedProject) {
+  document.body.classList.add("project-page");
+  projects.forEach(project => {
+    project.classList.toggle("route-hidden", project !== requestedProject);
+  });
+  requestedProject.classList.add("open", "is-revealed");
+
+  const projectPreview = requestedProject.querySelector(".project-preview");
+  if (projectPreview) {
+    const backLink = document.createElement("a");
+    backLink.className = "project-back-link";
+    backLink.href = "index.html#projects";
+    backLink.innerHTML = '<span aria-hidden="true">←</span><span data-no="Tilbake til prosjekter" data-en="Back to projects">Tilbake til prosjekter</span>';
+    requestedProject.insertBefore(backLink, projectPreview);
+  }
+
+  const externalLink = requestedProject.querySelector(".project-external-link-wrap");
+  const summaryText = requestedProject.querySelector(".project-summary-text");
+  if (externalLink && summaryText) {
+    requestedProject.classList.add("has-external-link");
+    summaryText.appendChild(externalLink);
+  } else {
+    requestedProject.classList.add("no-external-link");
+  }
+
+  const projectTitle = requestedProject.querySelector("h3")?.textContent?.trim();
+  if (projectTitle) document.title = `${projectTitle} — Malin Bjørnstadjordet`;
+}
 
 
 /* =========================================================
@@ -564,12 +601,15 @@ function prepareProjectCases() {
       const closeLabel =
         document.createElement("span");
 
+      const projectPage =
+        document.body.classList.contains("project-page");
+
       closeLabel.dataset.no =
-        "Lukk prosjekt";
+        projectPage ? "Se neste prosjekt" : "Lukk prosjekt";
       closeLabel.dataset.en =
-        "Close project";
+        projectPage ? "View next project" : "Close project";
       closeLabel.textContent =
-        "Lukk prosjekt";
+        closeLabel.dataset.no;
 
       const closeIcon =
         document.createElement("span");
@@ -578,7 +618,7 @@ function prepareProjectCases() {
         "aria-hidden",
         "true"
       );
-      closeIcon.textContent = "↑";
+      closeIcon.textContent = projectPage ? "→" : "↑";
 
       closeButton.append(
         closeLabel,
@@ -589,6 +629,17 @@ function prepareProjectCases() {
         "click",
         () => {
           closeButton.blur();
+
+          if (document.body.classList.contains("project-page")) {
+            const projectIndex = projects.indexOf(project);
+            const nextProject = projects[(projectIndex + 1) % projects.length];
+            const nextSlug = nextProject?.id.replace(/^project-/, "");
+            window.location.href = nextSlug
+              ? `index.html?project=${encodeURIComponent(nextSlug)}`
+              : "index.html#projects";
+            return;
+          }
+
           const topButton = project.querySelector(".project-toggle");
           if (!topButton) return;
 
@@ -1195,6 +1246,21 @@ function buildAlternatingProjectStories() {
 
 buildAlternatingProjectStories();
 
+if (requestedProject) {
+  const websiteLink = requestedProject.querySelector(
+    ".project-summary-text .project-external-link-wrap"
+  );
+  const finalSolution = requestedProject.querySelector(
+    ".detail-final-solution"
+  );
+
+  if (websiteLink && finalSolution) {
+    const bottomWebsiteLink = websiteLink.cloneNode(true);
+    bottomWebsiteLink.classList.add("project-external-link-bottom");
+    finalSolution.insertAdjacentElement("afterend", bottomWebsiteLink);
+  }
+}
+
 
 /* =========================================================
    PROJECT BUTTON STATES
@@ -1310,44 +1376,13 @@ projects.forEach(project => {
       event.preventDefault();
       event.stopPropagation();
 
-      const opening =
-        !project.classList.contains(
-          "open"
-        );
-
-
-      /* CLOSE */
-
-      if (!opening) {
-
-        project.classList.remove(
-          "open"
-        );
-
-        updateProjectButton(
-          project,
-          false
-        );
-
+      if (document.body.classList.contains("project-page")) {
+        window.location.href = `index.html#${project.id}`;
         return;
       }
 
-
-      /* OPEN */
-
-      project.classList.add(
-        "open",
-        "is-revealed"
-      );
-
-      updateProjectButton(
-        project,
-        true
-      );
-
-      requestAnimationFrame(() => {
-        scrollToProjectDetails(project);
-      });
+      const slug = project.id.replace(/^project-/, "");
+      window.location.href = `index.html?project=${encodeURIComponent(slug)}`;
 
     }
   );
@@ -1374,36 +1409,8 @@ document
 
         if (!targetId) return;
 
-        const target =
-          document.getElementById(
-            `project-${targetId}`
-          );
-
-        if (!target) return;
-
-
-        closeOtherProjects(
-          target
-        );
-
-        target.classList.add(
-          "open",
-          "is-revealed"
-        );
-
-        updateProjectButton(
-          target,
-          true
-        );
-
-
-        window.setTimeout(() => {
-
-          scrollToProjectDetails(
-            target
-          );
-
-        }, 110);
+        window.location.href =
+          `index.html?project=${encodeURIComponent(targetId)}`;
 
       }
     );
@@ -1826,7 +1833,10 @@ if (featuredProjectScroll) {
       return;
     }
 
-    const project = document.querySelector(link.getAttribute("href"));
+    const href = link.getAttribute("href") || "";
+    if (!href.startsWith("#")) return;
+
+    const project = document.querySelector(href);
     if (!project) return;
 
     event.preventDefault();
