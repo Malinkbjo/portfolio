@@ -332,6 +332,7 @@ main,
   align-items: baseline;
   gap: 8px;
   color: rgba(36, 23, 15, .62);
+  white-space: nowrap;
 }
 
 .hero-role-main {
@@ -553,6 +554,12 @@ main,
   font-size: .95rem;
 }
 
+@media (min-width: 1200px) {
+  .education-item p {
+    white-space: nowrap;
+  }
+}
+
 /* =========================================================
    PROJECTS — EDITORIAL ROWS
    ========================================================= */
@@ -599,6 +606,12 @@ main,
   border-top: 1px solid var(--line);
 }
 
+/* "Annet" lives inside the project list and must share its left edge. */
+.project-list > .other-work-head {
+  width: 100%;
+  margin-inline: 0;
+}
+
 #project-guest-lecture .project-preview .preview-card img {
   object-fit: cover;
   object-position: center 58%;
@@ -633,6 +646,37 @@ main,
 #project-guest-lecture .detail-story-row.image-left .detail-story-media {
   grid-column: 1;
   grid-row: 2;
+}
+
+/* Keep the guest-lecture heading centred above its text column. */
+#project-guest-lecture .detail-story-row.text-only .detail-label {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+#project-guest-lecture .detail-grid > .full {
+  grid-column: 1 / -1;
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+#project-guest-lecture .detail-grid > .full .detail-label {
+  width: 100%;
+  text-align: center;
+}
+
+#project-guest-lecture .detail-grid > .full > p {
+  margin-inline: auto;
+}
+
+/* Centre this heading against the viewport at every screen width. */
+#project-guest-lecture .detail-label[data-no="Gjesteforelesning"] {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  text-align: center;
 }
 
 .featured-project-scroll {
@@ -819,6 +863,8 @@ main,
   text-transform: uppercase;
   color: #4d4038;
   font-weight: 500;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .project-summary-text h3 {
@@ -829,6 +875,10 @@ main,
   font-weight: 400;
   line-height: .93;
   letter-spacing: -.025em;
+}
+
+.project-title-line {
+  display: block;
 }
 
 .project-summary-text > p {
@@ -3778,5 +3828,92 @@ body.lightbox-open {
   #project-participatory .project-preview .preview-card:first-child,
   #project-liftoff .project-preview .preview-card:first-child {
     height: 220px;
+  }
+}
+
+/* Extra-wide desktop alignment and spacing. */
+@media (min-width: 1400px) {
+  .projects-head,
+  .projects-stage {
+    width: min(calc(100% - 144px), var(--max));
+    margin-inline: auto;
+  }
+
+  .project-list {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .project-preview {
+    grid-template-columns: minmax(0, 1fr) 580px;
+    gap: clamp(64px, 6vw, 112px);
+  }
+
+  .project-summary-text {
+    width: min(100%, 590px);
+    min-height: 410px;
+    height: auto;
+  }
+
+  .project-summary-text > p {
+    max-width: 540px;
+    margin-top: 42px;
+  }
+
+  .project-summary-text > .project-toggle {
+    margin-top: 58px;
+  }
+
+  #project-guest-lecture .project-summary-text {
+    justify-content: flex-start;
+  }
+
+  #project-guest-lecture .project-summary-text > .project-toggle {
+    margin-top: 58px;
+  }
+
+  body:not(.project-page) .projects-solid-background .project-list {
+    padding-bottom: clamp(70px, 7vw, 130px);
+  }
+
+  body.project-page .projects-stage {
+    width: min(calc(100% - 144px), 1500px);
+    margin-inline: auto;
+  }
+
+  body.project-page .project-summary-text {
+    min-height: 365px;
+  }
+}
+
+/* Keep every overview card aligned from image top to image bottom on PCs. */
+@media (min-width: 981px) {
+  body:not(.project-page) .project-summary-text {
+    align-self: center;
+    min-height: 0;
+    height: 430px;
+  }
+
+  body:not(.project-page) .project-summary-text .project-kicker {
+    flex: 0 0 auto;
+    margin-top: 0;
+    margin-bottom: 28px;
+  }
+
+  body:not(.project-page) .project-summary-text > p,
+  body:not(.project-page) #project-liftoff .project-summary-text > p {
+    margin-top: 28px;
+  }
+
+  body:not(.project-page) .project-summary-text > .project-toggle,
+  body:not(.project-page) #project-guest-lecture .project-summary-text > .project-toggle {
+    margin-top: auto;
+    margin-bottom: 24px;
+  }
+
+  body:not(.project-page) .project-preview .preview-card:first-child,
+  body:not(.project-page) #project-participatory .project-preview .preview-card:first-child,
+  body:not(.project-page) #project-liftoff .project-preview .preview-card:first-child {
+    height: 430px;
   }
 }
